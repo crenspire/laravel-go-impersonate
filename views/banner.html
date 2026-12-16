@@ -1,0 +1,20 @@
+{{- /*
+	impersonate::banner shows that the session is impersonating someone, with a
+	button that leaves. It reads everything from the impersonation function
+	(an impersonate.State), so include it anywhere with no data:
+
+		{{template "impersonate::banner"}}
+
+	Override it in resources/views/vendor/impersonate/banner.html.
+*/ -}}
+{{- with impersonation}}{{if .Active}}
+<div class="impersonate-banner" role="status" style="display:flex;gap:1rem;align-items:center;justify-content:center;padding:.5rem 1rem;background:#fef3c7;color:#78350f;font:14px/1.4 system-ui,sans-serif;border-bottom:1px solid #f59e0b">
+	<span>You are impersonating another user{{with .ExpiresAt}} until {{.Format "15:04 MST"}}{{end}}.</span>
+	{{- with .LeaveURL}}
+	<form method="POST" action="{{.}}" style="margin:0">
+		{{csrfField}}
+		<button type="submit" style="cursor:pointer">Leave impersonation</button>
+	</form>
+	{{- end}}
+</div>
+{{- end}}{{end -}}
